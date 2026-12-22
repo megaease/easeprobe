@@ -240,3 +240,32 @@ func TestStatusThreshold2(t *testing.T) {
 	p.Probe()
 	assert.Equal(t, probe.StatusUp, p.Result().Status)
 }
+
+// A status change that has not reached its threshold must keep the current
+// status, even in the round right after the previous status transition.
+func TestStatusThresholdKeepsCurrentStatusAfterTransition(t *testing.T) {
+	p := newDummyProber("probe")
+	p.Failure = 2
+	p.Success = 2
+	p.Config(global.ProbeSettings{})
+
+	run := func(ok bool) probe.Status {
+		p.ProbeFunc = func() (bool, string) { return ok, msg[ok] }
+		p.Probe()
+		return p.Result().Status
+	}
+
+	// Init -> Up after two successes
+	assert.Equal(t, probe.StatusInit, run(true))
+	assert.Equal(t, probe.StatusUp, run(true))
+	// a single failure is below the failure threshold: still Up
+	assert.Equal(t, probe.StatusUp, run(false))
+	assert.Equal(t, probe.StatusUp, run(true))
+
+	// Up -> Down after two failures
+	assert.Equal(t, probe.StatusUp, run(false))
+	assert.Equal(t, probe.StatusDown, run(false))
+	// a single success is below the success threshold: still Down
+	assert.Equal(t, probe.StatusDown, run(true))
+	assert.Equal(t, probe.StatusDown, run(false))
+}

@@ -134,12 +134,12 @@ func (d *DefaultProbe) CheckStatusThreshold() probe.Status {
 	}
 	if c.CurrentStatus == true {
 		log.Infof("%s - Status unchanged [%s]! Threshold is not reached for success [%d/%d].",
-			title, d.ProbeResult.PreStatus, c.StatusCount, s.Success)
+			title, d.ProbeResult.Status, c.StatusCount, s.Success)
 	} else {
 		log.Infof("%s - Status unchanged [%s]! Threshold is not reached for failure [%d/%d].",
-			title, d.ProbeResult.PreStatus, c.StatusCount, s.Failure)
+			title, d.ProbeResult.Status, c.StatusCount, s.Failure)
 	}
-	return d.ProbeResult.PreStatus
+	return d.ProbeResult.Status
 }
 
 // Config default config
