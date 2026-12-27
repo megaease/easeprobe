@@ -21,19 +21,40 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/megaease/easeprobe/global"
 	"github.com/megaease/easeprobe/monkey"
+	"github.com/megaease/easeprobe/probe"
+	"github.com/megaease/easeprobe/report"
 	"github.com/stretchr/testify/assert"
+	"gopkg.in/yaml.v3"
 )
 
 func assertError(t *testing.T, err error, msg string) {
 	t.Helper()
 	assert.Error(t, err)
 	assert.Equal(t, msg, err.Error())
+}
+
+func TestHTTPJSONNotification(t *testing.T) {
+	result := probe.Result{Name: "example", Message: "first\nsecond"}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(r.Body)
+		assert.NoError(t, err)
+		assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
+		assert.JSONEq(t, report.ToJSON(result), string(body))
+	}))
+	defer server.Close()
+
+	conf := NotifyConfig{URL: server.URL, SuccessStatus: http.StatusOK}
+	assert.NoError(t, yaml.Unmarshal([]byte("format: json\n"), &conf))
+	assert.NoError(t, conf.Config(global.NotifySettings{}))
+	assert.Equal(t, report.JSON, conf.NotifyFormat)
+	conf.Notify(result)
 }
 
 func TestHTTPNotify(t *testing.T) {
@@ -48,6 +69,7 @@ func TestHTTPNotify(t *testing.T) {
 	err := conf.Config(global.NotifySettings{})
 	assert.NoError(t, err)
 	assert.Equal(t, "http", conf.Kind())
+	assert.Equal(t, report.Markdown, conf.NotifyFormat)
 	assert.Equal(t, "application/json", conf.Headers[0].Value)
 
 	var client http.Client
