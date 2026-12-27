@@ -72,6 +72,7 @@ EaseProbe supports notification delivery to the following:
   - [YunPian](https://www.yunpian.com/official/document/sms/en/domestic_list?lang=en)
 - **Log**. Write the notification into a log file or Syslog.
 - **Shell**. Run a shell command to deliver the notification (see [example](resources/scripts/notify/notify.sh))
+- **HTTP**. POST notifications as Markdown by default or set `format: json` for JSON.
 - **RingCentral**. Using RingCentral Webhook for notification delivery
 
 > **Note**:

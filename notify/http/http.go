@@ -34,6 +34,8 @@ import (
 type NotifyConfig struct {
 	base.DefaultNotify `yaml:",inline"`
 
+	Format report.Format `yaml:"format,omitempty" json:"format,omitempty" jsonschema:"type=string,enum=markdown,enum=json,title=Format of the Notification,description=Format of the notification,default=markdown"`
+
 	URL           string   `yaml:"url" json:"url,omitempty" jsonschema:"title=HTTP URL,description=The HTTP endpoint to send notifications"`
 	SuccessStatus int      `yaml:"success_status" json:"success_status,omitempty" jsonschema:"title=Success Status,description=The success status code of the HTTP request"`
 	Headers       []Header `yaml:"headers" json:"headers,omitempty" jsonschema:"title=HTTP Headers,description=Custom headers for the HTTP request"`
@@ -49,6 +51,9 @@ type Header struct {
 func (c *NotifyConfig) Config(gConf global.NotifySettings) error {
 	c.NotifyKind = "http"
 	c.NotifyFormat = report.Markdown
+	if c.Format == report.JSON {
+		c.NotifyFormat = report.JSON
+	}
 	c.NotifySendFunc = c.SendHTTP
 	c.DefaultNotify.Config(gConf)
 	log.Debugf("Notification [%s] - [%s] configuration: %+v", c.NotifyKind, c.NotifyName, c)
@@ -62,6 +67,9 @@ func (c *NotifyConfig) SendHTTP(title, text string) error {
 		return err
 	}
 	req.Close = true
+	if c.NotifyFormat == report.JSON {
+		req.Header.Set("Content-Type", "application/json")
+	}
 	for _, h := range c.Headers {
 		req.Header.Set(h.Name, h.Value)
 	}
