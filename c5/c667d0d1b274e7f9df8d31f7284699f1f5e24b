@@ -1,0 +1,14 @@
+Makefile
+  h_18676a549cd52a 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5c667d0d1b274e7f9df8d31f7284699f1f5e24b",
+  "prompts": {},
+  "humans": {
+    "h_18676a549cd52a": {
+      "author": "samanhappy <samanhappy@gmail.com>"
+    }
+  }
+}
