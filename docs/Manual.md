@@ -1110,10 +1110,11 @@ Support SMS notification with multiple SMS service providers
 - [Twilio](https://www.twilio.com/sms)
 - [Vonage(Nexmo)](https://developer.vonage.com/messaging/sms/overview)
 - [YunPian](https://www.yunpian.com/official/document/sms/en/domestic_list?lang=en)
+- [Faraz SMS](https://docs.farazsms.com)
 
 The plugin supports the following parameters:
  - `name`: A unique name for this notification endpoint
- - `provider`: SMS provider to use: **`yunpian`**, **`twilio`**, **`nexmo`**
+ - `provider`: SMS provider to use: **`yunpian`**, **`twilio`**, **`nexmo`**, **`farazsms`**
  - `key`: An API key to use for the SMS service
  - `mobile`: The list of mobile numbers, separated by **`,`**, to send the notification
  - `sign`: Sign name, needed to register; usually the brand name
@@ -1128,6 +1129,29 @@ notify:
       key: xxxxxxxxxxxx # yunpian apikey
       mobile: 123456789,987654321 # mobile phone number, multiple phone number joint by `,`
       sign: "xxxxxxxx" # need to register; usually brand name
+```
+
+### Faraz SMS
+
+[Faraz SMS](https://farazsms.com) is an SMS and OTP API for Iran and the Middle East.
+Set `provider` to `farazsms` and `key` to your Faraz SMS API key.
+This provider sends requests to the official API at `https://api.farazsms.com/ws/v1/sms/simple` with the `Api-Key` header.
+
+- `from`: Optional sender line. Defaults to `3000505`.
+- `mobile`: One or more Iranian mobile numbers, separated by commas. Local (`09120000000`) and international (`+989120000000`) formats are accepted.
+- `number_format`: Optional digit format, `english` (default) or `persian`.
+- `sign`: Optional text prepended to the notification message.
+
+Example:
+```YAML
+notify:
+  sms:
+    - name: "sms alert service - farazsms"
+      provider: "farazsms"
+      key: <YOUR_API_KEY>
+      from: "3000505"
+      mobile: "09120000000,09120000002"
+      number_format: "english"
 ```
 
 ## 2.11 Log
@@ -1858,7 +1882,16 @@ notify:
       mobile: 123456789,987654321 # mobile phone number, multi phone number joint by `,`
       sign: "xxxxx" # get this from yunpian
 
+  # Notify by sms using Faraz SMS https://docs.farazsms.com
+    - name: "sms alert service - farazsms"
+      provider: "farazsms"
+      key: <YOUR_API_KEY>
+      from: "3000505"
+      mobile: "09120000000,09120000002"
+      number_format: "english"
+
   # EaseProbe set the following environment variables
+
   #  - EASEPROBE_TYPE: "Status" or "SLA"
   #  - EASEPROBE_NAME: probe name
   #  - EASEPROBE_STATUS: "up" or "down"

@@ -50,6 +50,7 @@ The project principles, of EaseProbe' features are separated into two main categ
 * Twilio
 * Nexmo
 * YunPian
+* Faraz SMS
 
 ... with new notification backends been added constantly.
 

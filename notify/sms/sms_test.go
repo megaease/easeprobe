@@ -24,6 +24,7 @@ import (
 	"github.com/megaease/easeprobe/global"
 	"github.com/megaease/easeprobe/monkey"
 	"github.com/megaease/easeprobe/notify/sms/conf"
+	"github.com/megaease/easeprobe/notify/sms/farazsms"
 	"github.com/megaease/easeprobe/notify/sms/nexmo"
 	"github.com/megaease/easeprobe/notify/sms/twilio"
 	"github.com/megaease/easeprobe/notify/sms/yunpian"
@@ -49,6 +50,17 @@ func TestSMS(t *testing.T) {
 	err = c.Config(global.NotifySettings{})
 	assert.NoError(t, err)
 	assert.IsType(t, &nexmo.Nexmo{}, c.Provider)
+
+	c.ProviderType = conf.FarazSMS
+	c.Provider = nil
+	err = c.Config(global.NotifySettings{})
+	assert.NoError(t, err)
+	assert.IsType(t, &farazsms.FarazSMS{}, c.Provider)
+
+	c.ProviderType = conf.Nexmo
+	c.Provider = nil
+	err = c.Config(global.NotifySettings{})
+	assert.NoError(t, err)
 
 	var provider *nexmo.Nexmo
 	monkey.PatchInstanceMethod(reflect.TypeOf(provider), "Notify", func(_ *nexmo.Nexmo, _ string, _ string) error {
