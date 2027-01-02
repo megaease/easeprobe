@@ -332,6 +332,12 @@ http: # http probes
 #       key: xxxxxxxxxxxx # yunpian apikey
 #       mobile: 123456789,987654321 # mobile phone number, multiple phone number joint by `,`
 #       sign: "xxxxxxxx" # need to register; usually brand name
+#     - name: "sms alert service - farazsms"
+#       provider: "farazsms"
+#       key: <YOUR_API_KEY>
+#       from: "3000505" # defaults to 3000505
+#       mobile: "09120000000,09120000002"
+#       number_format: "english" # english or persian
 #   teams:
 #       - name: "teams alert service"
 #         webhook: "https://outlook.office365.com/webhook/a1269812-6d10-44b1-abc5-b84f93580ba0@9e7b80c7-d1eb-4b52-8582-76f921e416d9/IncomingWebhook/3fdd6767bae44ac58e5995547d66a4e4/f332c8d9-3397-4ac5-957b-b8e3fc465a8c" # see https://docs.microsoft.com/en-us/outlook/actionable-messages/send-via-connectors

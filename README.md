@@ -70,6 +70,7 @@ EaseProbe supports notification delivery to the following:
   - [Twilio](https://www.twilio.com/sms)
   - [Vonage(Nexmo)](https://developer.vonage.com/messaging/sms/overview)
   - [YunPian](https://www.yunpian.com/official/document/sms/en/domestic_list?lang=en)
+  - [Faraz SMS](https://docs.farazsms.com)
 - **Log**. Write the notification into a log file or Syslog.
 - **Shell**. Run a shell command to deliver the notification (see [example](resources/scripts/notify/notify.sh))
 - **RingCentral**. Using RingCentral Webhook for notification delivery

@@ -23,6 +23,7 @@ import (
 
 	"github.com/megaease/easeprobe/global"
 	"github.com/megaease/easeprobe/notify/sms/conf"
+	"github.com/megaease/easeprobe/notify/sms/farazsms"
 	"github.com/megaease/easeprobe/notify/sms/nexmo"
 	"github.com/megaease/easeprobe/notify/sms/twilio"
 	"github.com/megaease/easeprobe/notify/sms/yunpian"
@@ -56,6 +57,8 @@ func (c *NotifyConfig) configSMSDriver() {
 		c.Provider = yunpian.New(c.Options)
 	case conf.Twilio:
 		c.Provider = twilio.New(c.Options)
+	case conf.FarazSMS:
+		c.Provider = farazsms.New(c.Options)
 	case conf.Nexmo:
 		c.Provider = nexmo.New(c.Options)
 	default:

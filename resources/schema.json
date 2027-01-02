@@ -1258,7 +1258,8 @@
           "enum": [
             "yunpian",
             "twilio",
-            "nexmo"
+            "nexmo",
+            "farazsms"
           ],
           "title": "SMS Provider",
           "description": "The SMS provider to send the notification message"
@@ -1296,6 +1297,16 @@
           "type": "string",
           "title": "Sign",
           "description": "The sign of the SMS provider"
+        },
+        "number_format": {
+          "type": "string",
+          "enum": [
+            "",
+            "english",
+            "persian"
+          ],
+          "title": "Number Format",
+          "description": "Digit format for Faraz SMS messages (english or persian)"
         }
       },
       "additionalProperties": false,
