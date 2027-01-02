@@ -1,0 +1,14 @@
+.github/workflows/helm-lint.yaml
+  h_18676a549cd52a 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2ff74821b659e2587e24151408c6402557e0792",
+  "prompts": {},
+  "humans": {
+    "h_18676a549cd52a": {
+      "author": "samanhappy <samanhappy@gmail.com>"
+    }
+  }
+}
