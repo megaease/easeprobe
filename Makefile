@@ -34,8 +34,13 @@ ${TARGET}: ${SOURCE}
 
 build: all
 
+TEST_GCFLAGS := all=-l
+ifeq ($(shell go env GOOS),darwin)
+TEST_GCFLAGS := $(TEST_GCFLAGS) -N
+endif
+
 test:
-	go test -gcflags="all=-l -N" -cover -race ${TEST_FLAGS} -v ./...
+	go test -gcflags="$(TEST_GCFLAGS)" -cover -race ${TEST_FLAGS} -v ./...
 
 docker:
 	sudo DOCKER_BUILDKIT=1 docker build -t megaease/easeprobe -f ${MKFILE_DIR}/resources/Dockerfile ${MKFILE_DIR}
